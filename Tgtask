@@ -1,0 +1,51 @@
+
+
+
+TOKEN = '8586931938:AAH6VlLfGSHC1CqldFFCsdqTlyohS4Ks2g8'
+
+def start(update: Update, context: CallbackContext) -> None:
+    """
+    Handler for /start command.
+    Sends a welcome message with info about earning extra cash.
+    """
+    welcome_message = (
+        "👋 Hello! Welcome to *tgtask* bot.\n\n"
+        "Earn extra cash easily by visiting the following:\n\n"
+        "👉 Telegram Bot: [tgplusebot](https://t.me/tgplusebot)\n"
+        "👉 WhatsApp Group: [Join Here](https://chat.whatsapp.com/G379hZIiviY2NLz3q8dR1O)\n\n"
+        "Feel free to ask me if you need help!"
+    )
+    update.message.reply_text(welcome_message, parse_mode=ParseMode.MARKDOWN)
+
+def help_command(update: Update, context: CallbackContext) -> None:
+    """
+    Handler for /help command.
+    Provides info on how to use the bot.
+    """
+    help_message = (
+        "To earn extra cash:\n"
+        "- Visit the Telegram bot here: https://t.me/tgplusebot\n"
+        "- Join the WhatsApp group here: https://chat.whatsapp.com/G379hZIiviY2NLz3q8dR1O\n\n"
+        "Just follow the instructions on those platforms!"
+    )
+    update.message.reply_text(help_message)
+
+def main() -> None:
+    """Start the bot."""
+    updater = Updater(TOKEN)
+
+    dispatcher = updater.dispatcher
+
+    # Register handlers for commands
+    dispatcher.add_handler(CommandHandler("start", start))
+    dispatcher.add_handler(CommandHandler("help", help_command))
+
+    # Start the Bot
+    updater.start_polling()
+    print("tgtask bot is running...")
+
+    # Run the bot until you press Ctrl-C or the process receives SIGINT, SIGTERM or SIGABRT
+    updater.idle()
+
+if __name__ == '__main__':
+    main()
